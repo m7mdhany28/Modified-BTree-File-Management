@@ -1,1 +1,32 @@
-# Modified-BTree-File-Management
+# Modified B-Tree File Management
+
+File Management and Processing · Assignment 2
+
+Our C++ program will create and display a binary index, insert records and search by key. Deletion is outside our lab scope.
+
+**Starter status** — BTree.h contains shared declarations. The six source files contain only the initial includes and namespace directive. The program will run once we implement main() and the required functions.
+
+## Team responsibilities
+
+| Member | Branch | Files | Work |
+|---|---|---|---|
+| 1 | storage | Storage.cpp, main.cpp | Create and display the index, read and write nodes, manage free space and integrate the program |
+| 2 | search | Search.cpp | Find the leaf, save the path and return the matching byte offset or -1 |
+| 3 | insertion | Insert.cpp | Coordinate insertion, keep pairs sorted and update ancestor maxima |
+| 4 | redistribution | Balance.cpp | Redistribute with siblings and divide six pairs into two groups of three |
+| 5 | splitting | Split.cpp | Check available space, propagate splits and grow the root |
+
+## Working together
+
+1. Create your branch from the latest main. Edit your assigned files and coordinate any changes to BTree.h with Member 1.
+2. Use simple arrays, structs and binary fstream operations. Node 0 tracks free space. Node 1 stays the root. Each node stores a flag and five pairs. Leaves store keys and data offsets. Internal nodes store child maxima and child indices.
+3. Compile your file independently, for example with `g++ -std=c++11 -c Search.cpp`. Test with sample records. Keep temporary test drivers out of your commit.
+4. Open a pull request into main with your test inputs, expected and actual results, and anything still untested. Member 1 will merge and run the assignment sequence.
+
+## Build after implementation
+
+```sh
+g++ -std=c++11 main.cpp Storage.cpp Search.cpp Insert.cpp Balance.cpp Split.cpp -o assignment
+```
+
+Start with 10 records. Check the first root split at key 19, redistribution at 6 and root growth at 0. Reopen the index and search every inserted key and one missing key. For key 30, preserve the input offset 96 even though later assignment tables print 196.

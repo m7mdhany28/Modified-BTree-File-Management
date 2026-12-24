@@ -1,0 +1,9 @@
+*.exe
+*.o
+*.bin
+*.dat
+.vscode/
+.vs/
+bin/
+obj/
+/assignment
