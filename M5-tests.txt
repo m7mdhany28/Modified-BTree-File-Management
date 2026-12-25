@@ -1,0 +1,28 @@
+Member 5 | Eslam Adel Bayomi Said
+Split.cpp | splitUp and file-local nodesNeeded
+C++11 | Partial integration with team Storage.cpp, Search.cpp and Balance.cpp.
+Split.cpp compiled cleanly with -Wall -Wextra -Werror -pedantic.
+The available Insert.cpp had no definitions. Team build failed at link time
+(missing addPair and updateMax). Tests below used a separate driver and
+temporary Member 3 functions only. No changes to Split.cpp were needed.
+Inputs use the assignment order, with (30,96) retained throughout.
+
+10 records | Expected -> Actual
+(19,84) | root (10,2) (24,3), return 3 -> matched, search 84
+(2,144) | root (3,2) (10,4) (30,3), return 2 -> matched, search 144
+(6,180) | redistribute, leaf 4, free head 5 -> matched, search 180
+(0,276) | allocate 7,8,9, root (10,8) (30,9), return 2 -> matched, free head -1
+All 12 file snapshots including creation -> matched after offset correction.
+Reopen and search 22 keys and 99 -> all input offsets returned, 99 returned -1.
+Extra (31,288) with empty free list -> expected leaf 6, got 6, search 288.
+
+Capacity checks | Replay the sequence up to each indicated insert.
+3 records, insert 19 (1 free, need 2) -> expected -1, got -1, file byte-identical.
+4 records, insert 2 (0 free, need 1) -> expected -1, got -1, file byte-identical.
+9 records, insert 0 (2 free, need 3) -> expected -1, got -1, file byte-identical.
+500 records, keys 1..500 ascending and descending, offsets 12*key -> all found.
+10 shuffled runs, keys 0..499, offsets 12*key+4 -> all 5,000 returned leaves
+contained the inserted pair and all 5,000 final searches matched.
+
+Pending: repeat with team Insert.cpp and final main.cpp.
+Untested: duplicate keys and disk I/O failures.
