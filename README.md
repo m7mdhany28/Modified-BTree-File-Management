@@ -4,7 +4,9 @@ File Management and Processing · Assignment 2
 
 Our C++ program will create and display a binary index, insert records and search by key. Deletion is outside our lab scope.
 
-**Starter status** — BTree.h contains shared declarations. The six source files contain only the initial includes and namespace directive. The program will run once we implement main() and the required functions.
+Run `./assignment` from the directory where you want to keep `index.bin`. Choose 1 to create a new file and enter 10 for the assignment. Confirming a reset erases the old index. On later runs go directly to 2 (insert), 3 (search) or 4 (display). Use 0 to exit.
+
+Insert a unique key and a nonnegative byte offset. Key -1 marks unused space. Insert returns the leaf index and search returns the byte offset. Both use -1 for failure. M5-tests.txt records an earlier partial build.
 
 ## Team responsibilities
 
@@ -23,7 +25,7 @@ Our C++ program will create and display a binary index, insert records and searc
 3. Compile your file independently, for example with `g++ -std=c++11 -c Search.cpp`. Test with sample records. Keep temporary test drivers out of your commit.
 4. Open a pull request into main with your test inputs, expected and actual results, and anything still untested. Member 1 will merge and run the assignment sequence.
 
-## Build after implementation
+## Build
 
 ```sh
 g++ -std=c++11 main.cpp Storage.cpp Search.cpp Insert.cpp Balance.cpp Split.cpp -o assignment

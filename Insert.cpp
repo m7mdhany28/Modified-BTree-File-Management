@@ -119,7 +119,7 @@ void updateMax(fstream& file, const int path[], int depth)
 // Insert a new record into the index file.
 int InsertNewRecordAtIndex(String filename, int Key, int ByteOffset)
 {
-    if (ByteOffset < 0)
+    if (Key == -1 || ByteOffset < 0)
         return -1;
 
     fstream file(filename, ios::in | ios::out | ios::binary);
@@ -131,6 +131,22 @@ int InsertNewRecordAtIndex(String filename, int Key, int ByteOffset)
     int depth = 0;
 
     int leafIndex = findLeaf(file, Key, path, depth);
+
+    // A new index has node 1 on the free list until the first insert.
+    if (leafIndex == -1 && depth == 0 && file)
+    {
+        Node header;
+        readNode(file, 0, header);
+        if (!file || header.value[1] != 1 || takeFreeNode(file) != 1)
+            return -1;
+
+        Node root;
+        initializeNode(root, 0);
+        root.value[1] = Key;
+        root.value[2] = ByteOffset;
+        writeNode(file, 1, root);
+        return file ? 1 : -1;
+    }
 
     if (leafIndex == -1 || depth < 1)
         return -1;
